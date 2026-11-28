@@ -717,8 +717,8 @@
         box.innerHTML =
           "<li>" + ICON.truck + "<span>" + T("يصل خلال 1 إلى 5 أيام عمل", "Arrives in 1 to 5 business days") + "</span></li>" +
           (ship ? "<li>" + ICON.box + "<span>" + ship + "</span></li>" : "") +
-          "<li>" + ICON.chat + "<span>" + T("عندك سؤال عن القطعة؟ ", "A question about this part? ") +
-          '<a href="' + ask + '" target="_blank" rel="noopener">' + T("اطلب عبر واتساب", "Order on WhatsApp") + "</a></span></li>";
+          "<li>" + ICON.chat + '<span><a href="' + ask + '" target="_blank" rel="noopener">' +
+          T("عندك سؤال عن القطعة؟", "A question about this part?") + "</a></span></li>";
         // directly under the add-to-cart row, above the share links
         var cta = form.querySelector("button.btn-filled");
         var row = cta && cta.parentElement && cta.parentElement.parentElement;
