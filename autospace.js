@@ -517,6 +517,19 @@
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
+  // ---------- product description ----------
+  // Every imported description ends with a WhatsApp VIN request; the owner wants it gone (2026-11-28).
+  var VIN_ASK = /\s*(أرسل رقم الهيكل \(VIN\) عبر واتساب ونؤكد لك القطعة قبل الشحن\.|Send your VIN on WhatsApp and we'll confirm the part before shipping\.)/g;
+  function dropVinAsk() {
+    var main = document.querySelector("main") || document.body;
+    var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), t;
+    while ((t = walker.nextNode())) {
+      if (t.nodeValue.indexOf("VIN") < 0) continue;
+      var v = t.nodeValue.replace(VIN_ASK, "");
+      if (v !== t.nodeValue) t.nodeValue = v;
+    }
+  }
+
   // ---------- VAT ----------
   // Prices include 15% VAT (registered 2026-10-01, 315057459900003). The theme shows neither the
   // "includes VAT" note on product pages nor the VAT amount in the cart, so add both.
@@ -1135,6 +1148,7 @@
     var styled = loadCss();
     sharpLogo();
     wording();
+    dropVinAsk();
     // everything below adds visible parts: wait for their styles so nothing renders bare and then jumps
     styled.then(function () {
       tidyCategoryPage();
