@@ -520,24 +520,14 @@
   // ---------- product description ----------
   // Every imported description ends with a WhatsApp VIN request; the owner wants it gone (2026-11-28).
   var VIN_ASK = /\s*(أرسل رقم الهيكل \(VIN\) عبر واتساب ونؤكد لك القطعة قبل الشحن\.|Send your VIN on WhatsApp and we'll confirm the part before shipping\.)/g;
-  function stripVinAsk() {
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), t;
+  function dropVinAsk() {
+    var main = document.querySelector("main") || document.body;
+    var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), t;
     while ((t = walker.nextNode())) {
       if (t.nodeValue.indexOf("VIN") < 0) continue;
       var v = t.nodeValue.replace(VIN_ASK, "");
       if (v !== t.nodeValue) t.nodeValue = v;
     }
-  }
-  function dropVinAsk() {
-    if (PATH.indexOf("/products/") !== 0) return;
-    stripVinAsk();
-    // the theme renders the description again after load: repeat on changes
-    var queued = false;
-    new MutationObserver(function () {
-      if (queued) return;
-      queued = true;
-      setTimeout(function () { queued = false; stripVinAsk(); }, 60);
-    }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   // ---------- VAT ----------
